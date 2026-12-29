@@ -95,6 +95,6 @@ function score() {
   to(push, wav); if (!effectsOnly && Number.isFinite(before)) { const got = lufs(wav).lufs; if (Math.abs(got - target) > 0.5) to(push + clampTo(target - got, 4), wav); } fs.rmSync(raw);
   report.forEach((r) => console.log(r)); if (cues.length > keptFinal.length) console.log(`${cues.length - keptFinal.length} of ${cues.length} cues left out: too close together`);
   console.log(line(measure(wav)));
-  if (isVideo) { run(FFMPEG, ['-v', 'error', '-y', '-nostdin', '-i', video, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', /webm$/i.test(args.out) ? 'libopus' : 'aac', '-b:a', '192k', '-shortest', args.out]); fs.rmSync(wav); console.log('wrote ' + args.out); } else console.log('wrote ' + wav);
+  if (isVideo) { run(FFMPEG, ['-v', 'error', '-y', '-nostdin', '-i', video, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', /webm$/i.test(args.out) ? 'libopus' : 'aac', '-b:a', '192k', '-shortest', args.out]); fs.rmSync(wav); console.log('wrote ' + args.out); } else if (/\.(mp3|ogg|flac|m4a)$/i.test(args.out)) { writeSound(args.out, readSound(wav)); fs.rmSync(wav); console.log('wrote ' + args.out); } else console.log('wrote ' + wav);
 }
 function clampTo(v, m) { return Math.max(-m, Math.min(m, v)); }
