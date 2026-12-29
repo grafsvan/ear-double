@@ -7,6 +7,11 @@ description: Make sound effects without recordings, measure sounds you cannot he
 
 Three jobs: make a sound, hear a sound, put sounds on a picture. Everything is `node scripts/ear.mjs`.
 
+## Where things are
+
+`scripts/`, `examples/` and `references/` are inside this skill's own folder: call them by their full path (`node "<skill folder>/scripts/ear.mjs" ...`). Write specs and results in the user's project folder, never in the skill folder.
+
+
 ## Make
 
 `list` shows the 28 sounds. `list "ტყავის ჩანთა"` finds by words in Georgian, Russian or English.

@@ -31,6 +31,7 @@ node scripts/ear.mjs score examples/cues.json --out mix.wav
 
 - 28 გამოთვლილი ხმა. ნამდვილ ჩანაწერს ბოლომდე ვერ ცვლის. / 28 computed sounds. They do not fully replace real recordings.
 - პროგრამა ზომავს, მაგრამ ვერ „ისმენს“: გამოქვეყნებამდე ადამიანმა მოუსმინოს. / It measures but does not hear: a person should listen before publishing.
+- შემოწმებულია მხოლოდ Windows-ზე. / Tested on Windows only; macOS and Linux are untested.
 
 ## წარმოშობა და ლიცენზია / Origin and licence
 

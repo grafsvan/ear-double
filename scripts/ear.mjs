@@ -87,7 +87,7 @@ function score() {
   const isVideo = video && /\.(mp4|mov|mkv|webm)$/i.test(args.out), wav = isVideo ? args.out.replace(/\.\w+$/, '.mix.wav') : args.out.replace(/\.\w+$/, '.wav'), raw = path.join(path.dirname(path.resolve(args.out)), `.raw-${process.pid}.wav`);
   const pk = peakOf(mix).peak; if (pk > 0.98) gain(mix, 0.98 / pk); writeSound(raw, mix); const before = lufs(raw).lufs, effectsOnly = !music && !voice && !hasOld && !bed;
   let push = Number.isFinite(before) ? target - before : 0; if (effectsOnly) push = Math.min(push, -1.5 - db(peakOf(mix).peak));
-  const to = (p, f) => run(FFMPEG, ['-v', 'error', '-y', '-nostdin', '-i', raw, '-af', `volume=${p.toFixed(2)}dB,aresample=192000,alimiter=limit=0.79:attack=3:release=80:level=false,aresample=${SR}`, '-c:a', 'pcm_s16le', f]);
+  const to = (p, f) => run(FFMPEG, ['-v', 'error', '-y', '-nostdin', '-i', raw, '-af', `highpass=f=25,volume=${p.toFixed(2)}dB,aresample=192000,alimiter=limit=0.79:attack=3:release=80:level=false,aresample=${SR}`, '-c:a', 'pcm_s16le', f]);
   to(push, wav); if (!effectsOnly && Number.isFinite(before)) { const got = lufs(wav).lufs; if (Math.abs(got - target) > 0.5) to(push + clampTo(target - got, 4), wav); } fs.rmSync(raw);
   report.forEach((r) => console.log(r)); if (cues.length > keptFinal.length) console.log(`${cues.length - keptFinal.length} of ${cues.length} cues left out: too close together`);
   console.log(line(measure(wav)));
