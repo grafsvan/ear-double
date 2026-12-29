@@ -1,0 +1,10 @@
+{
+  "duration": 6,
+  "bed": "sea",
+  "cues": [
+    { "t": 1.0, "kind": "whoosh" },
+    { "t": 2.4, "kind": "metal" },
+    { "t": 3.4, "kind": "sparkle", "gain": -3 },
+    { "t": 4.8, "kind": "logo", "keep": true }
+  ]
+}
