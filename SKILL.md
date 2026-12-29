@@ -14,10 +14,10 @@ Three jobs: make a sound, hear a sound, put sounds on a picture. Everything is `
 
 ## Make
 
-`list` shows the 28 sounds. `list "ტყავის ჩანთა"` finds by words in Georgian, Russian or English.
+There are 501 sounds in 15 groups: `list` shows the groups, `list workshop` one group, and [references/sounds.md](references/sounds.md) all of them. `list "ტყავის ჩანთა"` finds by words in Georgian, Russian or English and gives up to 12: read what they are and make the one that fits by its exact name (`make silver-drop`), rather than trusting the first.
 `make "metal ring" --out ring.wav` with `--seed 2` (another take), `--pitch -4` (bigger, lower), `--length 2`, `--events 4 --gap 0.4` (hammering), `--takes 3`. Read the answer: which sound was chosen, where it hits, and `clean` or `PROBLEMS`.
 
-These sounds are computed, not recorded. Clicks, pops, air, thumps and glints are convincing; leather, water and a hammer are only like the real thing. For real craft sound ask the user to record ten seconds on a phone in the workshop, and use that.
+These sounds are computed, not recorded. Interface, film, game and drum sounds are convincing; materials, water, animals and voices in a cafe are only like the real thing; instruments and music beds are simple. For real craft sound ask the user to record ten seconds on a phone in the workshop, and use that.
 
 ## Hear
 
@@ -35,7 +35,7 @@ Write a cue sheet, or take the `.cues.json` that motion-graphic, auto-animation 
 
 - `t` is the moment on the picture. The loudest point of the sound is put there, so a whoosh starts earlier by itself. `"align": "start"` turns that off.
 - `--mine DIR`: a file named after a kind (`metal.wav`) replaces the made one.
-- `--bed sea|rain|room|pad` puts a background under everything. `--replace` drops the old sound of the video.
+- `--bed NAME` puts a background under everything: a place (`sea-pebbles`, `cafe`, `workshop-bed`; `list place`), music (`bed-piano`, `bed-panduri`, `bed-luxury`; `list bed`) or a beat (`beat-calm`). These are free to use anywhere, in adverts too. `--replace` drops the old sound of the video.
 - Music steps back under a voice. The result is set to -14 LUFS (`--lufs` changes it).
 
 **Choose, do not decorate.** Watch the frames first. In 15 seconds 3 to 6 effects are enough: the turn of the story, the product, the logo. Delete the other cues, or let `--max 0.4` (a number a second) keep the strongest. Repeated events get the same kind; takes vary by themselves. No sound for something the picture does not show.

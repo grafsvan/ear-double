@@ -1,0 +1,549 @@
+# 501 sounds
+
+Make one by name: `node scripts/ear.mjs make NAME --out x.wav`. (repeats) = a background that loops without a seam.
+
+## basic (28)
+
+- `tick` small dry click for a list item or a number
+- `tap` soft fingertip on a screen
+- `pop` small round pop when something appears
+- `whoosh` air moving past, for a slide or a transition
+- `thump` low soft landing
+- `hit` big film hit for a reveal
+- `logo` warm low landing with a little shine, for the logo
+- `riser` air that grows into the next cut; ends on its peak
+- `sparkle` tiny glass glints for a stone or gold
+- `chime` two gentle notes: done, paid, message sent
+- `error` two low knocks: something is wrong
+- `metal` small metal piece put on a table: a ring, a clasp
+- `chain` a thin chain picked up or poured
+- `hammer` jeweller's hammer on metal; ask --events 4 for work
+- `leather` leather bending, a soft creak
+- `stitch` needle and thread pulled through
+- `zip` a zip opening
+- `box` a gift box lid closing
+- `paper` paper or a page turning
+- `scribble` pencil or chalk drawing a line
+- `shutter` camera shutter for a photo cut
+- `register` a shop bell with coins: a sale
+- `bell` a small shop-door bell
+- `coin8` old game coin
+- `sea` waves on a beach (background, loops) (repeats)
+- `rain` steady rain (background, loops) (repeats)
+- `room` quiet indoor air, so silence does not feel dead (background, loops) (repeats)
+- `pad` warm slow chord under a calm video (background, loops) (repeats)
+
+## material (78)
+
+- `wood-tap` wood touched lightly with a nail
+- `wood-hit` wood struck hard
+- `wood-drop` wood piece falls and bounces
+- `wood-scrape` something dragged across wood
+- `wood-roll` a round wood thing rolls and stops
+- `wood-rattle` many small wood pieces shaken together
+- `metal-tap` metal touched lightly with a nail
+- `metal-hit` metal struck hard
+- `metal-drop` metal piece falls and bounces
+- `metal-scrape` something dragged across metal
+- `metal-roll` a round metal thing rolls and stops
+- `metal-rattle` many small metal pieces shaken together
+- `silver-tap` silver touched lightly with a nail
+- `silver-hit` silver struck hard
+- `silver-drop` silver piece falls and bounces
+- `silver-scrape` something dragged across silver
+- `silver-roll` a round silver thing rolls and stops
+- `silver-rattle` many small silver pieces shaken together
+- `brass-tap` brass touched lightly with a nail
+- `brass-hit` brass struck hard
+- `brass-drop` brass piece falls and bounces
+- `brass-scrape` something dragged across brass
+- `brass-roll` a round brass thing rolls and stops
+- `brass-rattle` many small brass pieces shaken together
+- `glass-tap` glass touched lightly with a nail
+- `glass-hit` glass struck hard
+- `glass-drop` glass piece falls and bounces
+- `glass-scrape` something dragged across glass
+- `glass-roll` a round glass thing rolls and stops
+- `glass-rattle` many small glass pieces shaken together
+- `ceramic-tap` ceramic touched lightly with a nail
+- `ceramic-hit` ceramic struck hard
+- `ceramic-drop` ceramic piece falls and bounces
+- `ceramic-scrape` something dragged across ceramic
+- `ceramic-roll` a round ceramic thing rolls and stops
+- `ceramic-rattle` many small ceramic pieces shaken together
+- `stone-tap` stone touched lightly with a nail
+- `stone-hit` stone struck hard
+- `stone-drop` stone piece falls and bounces
+- `stone-scrape` something dragged across stone
+- `stone-roll` a round stone thing rolls and stops
+- `stone-rattle` many small stone pieces shaken together
+- `plastic-tap` plastic touched lightly with a nail
+- `plastic-hit` plastic struck hard
+- `plastic-drop` plastic piece falls and bounces
+- `plastic-scrape` something dragged across plastic
+- `plastic-roll` a round plastic thing rolls and stops
+- `plastic-rattle` many small plastic pieces shaken together
+- `cardboard-tap` cardboard touched lightly with a nail
+- `cardboard-hit` cardboard struck hard
+- `cardboard-drop` cardboard piece falls and bounces
+- `cardboard-scrape` something dragged across cardboard
+- `cardboard-roll` a round cardboard thing rolls and stops
+- `cardboard-rattle` many small cardboard pieces shaken together
+- `leather-tap` leather touched lightly with a nail
+- `leather-hit` leather struck hard
+- `leather-drop` leather piece falls and bounces
+- `leather-scrape` something dragged across leather
+- `leather-roll` a round leather thing rolls and stops
+- `leather-rattle` many small leather pieces shaken together
+- `rubber-tap` rubber touched lightly with a nail
+- `rubber-hit` rubber struck hard
+- `rubber-drop` rubber piece falls and bounces
+- `rubber-scrape` something dragged across rubber
+- `rubber-roll` a round rubber thing rolls and stops
+- `rubber-rattle` many small rubber pieces shaken together
+- `bone-tap` bone touched lightly with a nail
+- `bone-hit` bone struck hard
+- `bone-drop` bone piece falls and bounces
+- `bone-scrape` something dragged across bone
+- `bone-roll` a round bone thing rolls and stops
+- `bone-rattle` many small bone pieces shaken together
+- `tin-tap` tin touched lightly with a nail
+- `tin-hit` tin struck hard
+- `tin-drop` tin piece falls and bounces
+- `tin-scrape` something dragged across tin
+- `tin-roll` a round tin thing rolls and stops
+- `tin-rattle` many small tin pieces shaken together
+
+## steps (20)
+
+- `step-wood` one step on wood
+- `run-wood` someone runs on wood
+- `step-stone` one step on stone
+- `run-stone` someone runs on stone
+- `step-gravel` one step on gravel
+- `run-gravel` someone runs on gravel
+- `step-snow` one step on snow
+- `run-snow` someone runs on snow
+- `step-sand` one step on sand
+- `run-sand` someone runs on sand
+- `step-grass` one step on grass
+- `run-grass` someone runs on grass
+- `step-metalfloor` one step on metalfloor
+- `run-metalfloor` someone runs on metalfloor
+- `step-puddle` one step on puddle
+- `run-puddle` someone runs on puddle
+- `step-leaves` one step on leaves
+- `run-leaves` someone runs on leaves
+- `step-carpet` one step on carpet
+- `run-carpet` someone runs on carpet
+
+## workshop (33)
+
+- `file-silver` a fine file on silver
+- `file-rough` a coarse file on metal
+- `saw-jeweller` a thin jeweller's saw
+- `sandpaper` sandpaper on metal or wood
+- `polish-wheel` a polishing motor with the piece held to it
+- `torch` a soldering torch lights and burns
+- `quench` hot metal put in water
+- `anvil` a big hammer on an anvil
+- `hammer-small` light chasing hammer, quick taps
+- `mallet` a wooden or rawhide mallet
+- `pliers` pliers open and close
+- `wire-cut` cutters snap a wire
+- `drill-hand` a small hand drill
+- `engraver` a graver cuts a line in metal
+- `ring-spin` a ring spins on the table and settles
+- `ring-box` a small ring box snaps shut
+- `stones-pour` loose gemstones poured on a tray
+- `stone-set` a stone clicks into its setting
+- `beads-string` beads slide onto a thread one by one
+- `clasp` a lobster clasp closes
+- `chain-heavy` a heavy chain is moved
+- `scale-pan` a weight set on a jeweller's scale
+- `leather-cut` a knife cuts leather
+- `leather-punch` a hole punch through leather
+- `leather-fold` thick leather is folded and pressed
+- `leather-slap` a belt or strap slaps
+- `buckle` a belt buckle is fastened
+- `snap-button` a snap button closes
+- `sewing-machine` a sewing machine runs
+- `scissors` scissors cut twice
+- `thread-snap` a thread is bitten off
+- `fabric-tear` cloth is torn
+- `brush-sweep` a workshop brush clears dust
+
+## house (31)
+
+- `door-knock` three knocks on a door
+- `door-close` a wooden door closes
+- `door-slam` a door slams
+- `door-creak` an old door creaks open
+- `door-slide` a glass shop door slides
+- `lock-turn` a key turns in a lock
+- `keys` a bunch of keys
+- `switch` a light switch
+- `drawer-open` a drawer slides open
+- `clock-tick` a wall clock ticks
+- `clock-bell` an old clock strikes
+- `alarm` an alarm clock rings
+- `cup-saucer` a cup is put on a saucer
+- `spoon-stir` a spoon stirs in a glass
+- `cheers` two glasses clink
+- `cork` a cork leaves a bottle
+- `bottle-pour` wine is poured into a glass
+- `kettle` a kettle whistles
+- `frying` something fries in a pan (repeats)
+- `broom` a broom sweeps the floor
+- `vacuum` a vacuum cleaner in the next room (repeats)
+- `curtain` curtains are pulled open
+- `window-open` a window opens and the street comes in
+- `gift-wrap` wrapping paper is folded round a box
+- `ribbon` a ribbon is pulled and tied
+- `tape` sticky tape is pulled
+- `stamp` a rubber stamp on paper
+- `receipt` a receipt is printed
+- `card-terminal` a card is accepted: beep, beep
+- `camera-flash` an old flash fires and charges
+- `book-close` a heavy book closes
+
+## water (10)
+
+- `drip` one drop falls into water
+- `drip-cave` drops echo in a cave or a well
+- `splash-small` something small falls into water
+- `splash-big` someone jumps into the sea
+- `bubbles` bubbles rise
+- `fizz` a sparkling drink
+- `tap-water` water runs from a tap (repeats)
+- `pour-long` water fills a jug, higher and higher
+- `underwater` muffled world under water (repeats)
+- `boat-lap` small waves against a boat (repeats)
+
+## place (19)
+
+- `sea-storm` heavy waves in bad weather (repeats)
+- `sea-pebbles` waves drag pebbles, as on the Batumi beach (repeats)
+- `wind-soft` light wind (repeats)
+- `wind-howl` wind howls round a house (repeats)
+- `wind-leaves` wind in trees (repeats)
+- `rain-roof` rain on a tin roof (repeats)
+- `rain-heavy` a downpour (repeats)
+- `rain-window` rain on a window, calm (repeats)
+- `stream` a mountain stream (repeats)
+- `waterfall` a waterfall close by (repeats)
+- `fire` a fire crackles (repeats)
+- `crickets` crickets on a summer night (repeats)
+- `birds-morning` birds in the morning (repeats)
+- `night` a quiet night outside (repeats)
+- `cafe` a cafe: murmur and cups (repeats)
+- `mall` a shopping mall: big hall and far voices (repeats)
+- `street` a street with cars far away (repeats)
+- `workshop-bed` a workshop: far taps, files and a motor (repeats)
+- `train-inside` inside a train (repeats)
+
+## nature (11)
+
+- `thunder` thunder rolls
+- `thunder-far` thunder a long way off
+- `bird` one bird sings
+- `seagull` a seagull over the harbour
+- `owl` an owl calls twice
+- `frog` a frog croaks
+- `bee` a bee flies past
+- `heartbeat` a heart beats
+- `crowd-clap` a room claps
+- `clap` one hand clap
+- `finger-snap` fingers snap
+
+## machine (22)
+
+- `car-pass` a car passes from left to right
+- `car-start` a car engine starts
+- `car-horn` a short car horn
+- `ship-horn` a ship's horn in the port
+- `bicycle-bell` a bicycle bell
+- `plane` a plane flies over
+- `drone` a small drone hovers
+- `fan` an electric fan (repeats)
+- `drill-wall` a power drill in a wall
+- `printer` an office printer works
+- `typing` typing on a keyboard
+- `typewriter` an old typewriter: keys, bell, carriage
+- `mouse-click` a computer mouse clicks
+- `phone-vibrate` a phone vibrates on a table
+- `phone-old` an old telephone rings
+- `phone-dial` three phone keys are pressed
+- `radio-tune` an old radio looks for a station
+- `projector` a film projector runs (repeats)
+- `elevator` an elevator arrives
+- `robot` a small robot moves and answers
+- `spark` an electric spark
+- `hum` the hum of a lamp or a transformer (repeats)
+
+## interface (96)
+
+- `tap-soft` one touch (soft)
+- `select-soft` an item is chosen (soft)
+- `on-soft` a switch goes on (soft)
+- `off-soft` a switch goes off (soft)
+- `open-soft` a window or menu opens (soft)
+- `close-soft` a window or menu closes (soft)
+- `send-soft` a message leaves (soft)
+- `receive-soft` a message arrives (soft)
+- `notify-soft` look here, softly (soft)
+- `success-soft` it worked (soft)
+- `complete-soft` a long task is finished (soft)
+- `error-soft` it did not work (soft)
+- `warning-soft` be careful (soft)
+- `delete-soft` something is removed (soft)
+- `cart-soft` put in the basket (soft)
+- `welcome-soft` the app opens, or a greeting (soft)
+- `tap-glass` one touch (glass)
+- `select-glass` an item is chosen (glass)
+- `on-glass` a switch goes on (glass)
+- `off-glass` a switch goes off (glass)
+- `open-glass` a window or menu opens (glass)
+- `close-glass` a window or menu closes (glass)
+- `send-glass` a message leaves (glass)
+- `receive-glass` a message arrives (glass)
+- `notify-glass` look here, softly (glass)
+- `success-glass` it worked (glass)
+- `complete-glass` a long task is finished (glass)
+- `error-glass` it did not work (glass)
+- `warning-glass` be careful (glass)
+- `delete-glass` something is removed (glass)
+- `cart-glass` put in the basket (glass)
+- `welcome-glass` the app opens, or a greeting (glass)
+- `tap-wood` one touch (wood)
+- `select-wood` an item is chosen (wood)
+- `on-wood` a switch goes on (wood)
+- `off-wood` a switch goes off (wood)
+- `open-wood` a window or menu opens (wood)
+- `close-wood` a window or menu closes (wood)
+- `send-wood` a message leaves (wood)
+- `receive-wood` a message arrives (wood)
+- `notify-wood` look here, softly (wood)
+- `success-wood` it worked (wood)
+- `complete-wood` a long task is finished (wood)
+- `error-wood` it did not work (wood)
+- `warning-wood` be careful (wood)
+- `delete-wood` something is removed (wood)
+- `cart-wood` put in the basket (wood)
+- `welcome-wood` the app opens, or a greeting (wood)
+- `tap-kalimba` one touch (kalimba)
+- `select-kalimba` an item is chosen (kalimba)
+- `on-kalimba` a switch goes on (kalimba)
+- `off-kalimba` a switch goes off (kalimba)
+- `open-kalimba` a window or menu opens (kalimba)
+- `close-kalimba` a window or menu closes (kalimba)
+- `send-kalimba` a message leaves (kalimba)
+- `receive-kalimba` a message arrives (kalimba)
+- `notify-kalimba` look here, softly (kalimba)
+- `success-kalimba` it worked (kalimba)
+- `complete-kalimba` a long task is finished (kalimba)
+- `error-kalimba` it did not work (kalimba)
+- `warning-kalimba` be careful (kalimba)
+- `delete-kalimba` something is removed (kalimba)
+- `cart-kalimba` put in the basket (kalimba)
+- `welcome-kalimba` the app opens, or a greeting (kalimba)
+- `tap-digital` one touch (digital)
+- `select-digital` an item is chosen (digital)
+- `on-digital` a switch goes on (digital)
+- `off-digital` a switch goes off (digital)
+- `open-digital` a window or menu opens (digital)
+- `close-digital` a window or menu closes (digital)
+- `send-digital` a message leaves (digital)
+- `receive-digital` a message arrives (digital)
+- `notify-digital` look here, softly (digital)
+- `success-digital` it worked (digital)
+- `complete-digital` a long task is finished (digital)
+- `error-digital` it did not work (digital)
+- `warning-digital` be careful (digital)
+- `delete-digital` something is removed (digital)
+- `cart-digital` put in the basket (digital)
+- `welcome-digital` the app opens, or a greeting (digital)
+- `tap-string` one touch (plucked string)
+- `select-string` an item is chosen (plucked string)
+- `on-string` a switch goes on (plucked string)
+- `off-string` a switch goes off (plucked string)
+- `open-string` a window or menu opens (plucked string)
+- `close-string` a window or menu closes (plucked string)
+- `send-string` a message leaves (plucked string)
+- `receive-string` a message arrives (plucked string)
+- `notify-string` look here, softly (plucked string)
+- `success-string` it worked (plucked string)
+- `complete-string` a long task is finished (plucked string)
+- `error-string` it did not work (plucked string)
+- `warning-string` be careful (plucked string)
+- `delete-string` something is removed (plucked string)
+- `cart-string` put in the basket (plucked string)
+- `welcome-string` the app opens, or a greeting (plucked string)
+
+## film (60)
+
+- `whoosh-fast` a very quick pass
+- `whoosh-slow` a slow, wide movement of air
+- `whoosh-deep` a big heavy thing goes past
+- `whoosh-double` there and back
+- `whoosh-metal` a blade through the air
+- `whoosh-fire` a flame rushes by
+- `whoosh-paper` a sheet slides in
+- `whoosh-cloth` cloth or a flag swings
+- `whoosh-tonal` air with a note in it
+- `whoosh-electric` an electric swing
+- `whoosh-stop` speeds up and stops dead
+- `swish-tiny` a tiny flick for small things
+- `spin-around` something spins round fast
+- `zoom-in` the camera rushes in
+- `zoom-out` the camera flies back
+- `type-title` letters of a title appear one by one
+- `count-up` numbers run up and stop
+- `countdown` three, two, one, go
+- `photo-flip` photos flip through quickly
+- `film-burn` the film flares and jumps
+- `riser-short` half a second of build
+- `riser-long` four seconds of build
+- `riser-strings` high strings climb
+- `riser-drum` a snare roll that grows
+- `riser-reverse` a cymbal played backwards
+- `riser-pulse` pulses that come faster
+- `riser-choir` voices swell
+- `fall-tone` a tone slides down
+- `fall-power` the power goes out
+- `fall-tape` a record or tape stops
+- `record-scratch` the needle is pulled across
+- `sad-trombone` it went wrong, for a joke
+- `hit-sub` only deep bass, felt more than heard
+- `hit-trailer` a huge cinema hit
+- `hit-metal` a big metal plate is struck
+- `hit-soft` a hit in a pillow
+- `hit-glass` glass breaks on the hit
+- `hit-explosion` an explosion
+- `hit-orchestra` the whole orchestra plays one chord
+- `hit-reverse` a hit that sucks in, then strikes
+- `hit-double` boom, boom
+- `punch` a cartoon punch
+- `glitch-short` one digital stumble
+- `glitch-long` the signal falls apart
+- `glitch-stutter` one moment repeats, faster and faster
+- `static` TV static between two pictures
+- `data` data runs through a computer
+- `scan` a scanner passes over
+- `interference` a phone next to a speaker
+- `shimmer-up` glitter runs upward
+- `shimmer-down` glitter falls like snow
+- `gold-reveal` gold is shown: a swell and a bright ring
+- `gem-ping` one clear ping for a gemstone
+- `magic` a spell is cast
+- `dream` a harp run into a memory
+- `suspense` a low cluster, something is coming
+- `logo-warm` a warm three-note signature
+- `logo-bright` a quick bright signature
+- `logo-deep` a deep, serious signature
+- `logo-forged` an anvil strike that turns into a chord
+
+## game (24)
+
+- `game-jump` a jump
+- `game-land` landing after a jump
+- `game-double-jump` a second jump in the air
+- `game-power-up` stronger now
+- `game-power-down` the power is lost
+- `game-level-up` a new level
+- `game-win` the game is won
+- `game-over` game over
+- `game-life` an extra life
+- `game-gem` a gem is picked up
+- `game-shoot` a laser shot
+- `game-hurt` the hero is hit
+- `game-explode` a pixel explosion
+- `game-menu-move` the arrow moves in a menu
+- `game-menu-ok` a menu choice is made
+- `game-menu-back` back in the menu
+- `game-door` a secret door opens
+- `game-dialog` a character talks in beeps
+- `game-teleport` the hero vanishes
+- `game-tick` time is running out
+- `game-bounce` a ball bounces
+- `game-spring` boing
+- `game-magic` a pixel spell
+- `game-coins` many coins at once
+
+## music (36)
+
+- `piano-note` one piano note
+- `piano-rise` piano: three notes up, hopeful
+- `piano-end` piano: a calm closing phrase
+- `marimba-note` one marimba note
+- `marimba-rise` marimba: three notes up, hopeful
+- `marimba-end` marimba: a calm closing phrase
+- `musicbox-note` one musicbox note
+- `musicbox-rise` musicbox: three notes up, hopeful
+- `musicbox-end` musicbox: a calm closing phrase
+- `harp-note` one harp note
+- `harp-rise` harp: three notes up, hopeful
+- `harp-end` harp: a calm closing phrase
+- `panduri-note` one panduri note
+- `panduri-rise` panduri: three notes up, hopeful
+- `panduri-end` panduri: a calm closing phrase
+- `violin-note` one violin note
+- `violin-rise` violin: three notes up, hopeful
+- `violin-end` violin: a calm closing phrase
+- `cello-note` one cello note
+- `cello-rise` cello: three notes up, hopeful
+- `cello-end` cello: a calm closing phrase
+- `flute-note` one flute note
+- `flute-rise` flute: three notes up, hopeful
+- `flute-end` flute: a calm closing phrase
+- `duduk-note` one duduk note
+- `duduk-rise` duduk: three notes up, hopeful
+- `duduk-end` duduk: a calm closing phrase
+- `trumpet-note` one trumpet note
+- `trumpet-rise` trumpet: three notes up, hopeful
+- `trumpet-end` trumpet: a calm closing phrase
+- `bass-note` one bass note
+- `bass-rise` bass: three notes up, hopeful
+- `bass-end` bass: a calm closing phrase
+- `synth-note` one synth note
+- `synth-rise` synth: three notes up, hopeful
+- `synth-end` synth: a calm closing phrase
+
+## drums (17)
+
+- `kick` a bass drum
+- `snare` a snare drum
+- `hat` a closed hi-hat
+- `hat-open` an open hi-hat
+- `crash` a crash cymbal
+- `tom` a tom
+- `rim` the rim of a drum
+- `shaker` a shaker
+- `tambourine` a tambourine
+- `doli-hit` one hit on a Georgian doli
+- `doli-dance` a Georgian dance rhythm in 6/8
+- `beat-calm` a slow, soft beat (repeats)
+- `beat-pop` a simple pop beat (repeats)
+- `beat-house` a dance beat, four on the floor (repeats)
+- `beat-trap` a modern slow beat with fast hats (repeats)
+- `beat-caucasus` a modern beat with a doli (repeats)
+- `beat-clap` only claps and a kick (repeats)
+
+## bed (16)
+
+- `bed-piano` slow piano, tender (repeats)
+- `bed-harp` a harp that flows (repeats)
+- `bed-musicbox` a music box, childhood (repeats)
+- `bed-marimba` light and curious (repeats)
+- `bed-strings` wide warm strings (repeats)
+- `bed-sad` quiet and sad (repeats)
+- `bed-choir` voices without words (repeats)
+- `bed-duduk` a duduk over a low drone (repeats)
+- `bed-panduri` a panduri plays, with a light doli (repeats)
+- `bed-dark` dark and slow, for mystery (repeats)
+- `bed-tech` soft electronic pulse (repeats)
+- `bed-lofi` relaxed chords with a slow beat and vinyl dust (repeats)
+- `bed-upbeat` happy and moving, for offers (repeats)
+- `bed-luxury` slow, deep and elegant (repeats)
+- `bed-chip` a cheerful game tune (repeats)
+- `bed-wedding` solemn and gentle, for rings and vows (repeats)

@@ -1,5 +1,5 @@
 // The sound recipes. Each returns [left, right]. seed gives a new take; pitch in semitones; length multiplies time.
-import { SR, amp } from './audio.mjs';
+import { SR } from './audio.mjs';
 const TAU = Math.PI * 2;
 export const random = (seed) => { let s = (Math.imul(seed + 1, 2654435761) ^ 0x9e3779b9) >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const buf = (sec) => new Float32Array(Math.max(1, Math.round(sec * SR)));
@@ -16,9 +16,17 @@ const noise = (sec, r, brown = false) => { const b = buf(sec); let last = 0; for
 const shape = (b, env) => { for (let i = 0; i < b.length; i++) b[i] *= env(i / SR); return b; };
 const hit = (attack, decay) => (t) => (t < attack ? t / attack : Math.exp(-(t - attack) / decay));
 const add = (into, b, at = 0, g = 1) => { const o = Math.round(at * SR); for (let i = 0; i < b.length && i + o < into.length; i++) if (i + o >= 0) into[i + o] += b[i] * g; return into; };
-const tone = (sec, hz, env, partials = [[1, 1]]) => { const b = buf(sec); for (const [m, g, d = 1] of partials) { let ph = 0; for (let i = 0; i < b.length; i++) { const t = i / SR; ph += (TAU * (typeof hz === 'function' ? hz(t) : hz) * m) / SR; b[i] += Math.sin(ph) * g * (d === 1 ? 1 : Math.exp(-t * d)); } } return shape(b, env); };
+// A sine table: the same sound as Math.sin, many times faster for chords.
+const TABLE = Float32Array.from({ length: 8193 }, (_, i) => Math.sin((TAU * i) / 8192));
+const sine = (turns) => { const x = (turns - Math.floor(turns)) * 8192, i = x | 0; return TABLE[i] + (TABLE[i + 1] - TABLE[i]) * (x - i); };
+const tone = (sec, hz, env, partials = [[1, 1]]) => {
+  const b = buf(sec), n = b.length, moving = typeof hz === 'function' ? new Float64Array(n) : null; // turns of the base note at every sample
+  if (moving) { let ph = 0; for (let i = 0; i < n; i++) { ph += hz(i / SR) / SR; moving[i] = ph; } }
+  for (const [m, g, d = 1] of partials) { if (!moving && hz * m > SR / 2) continue; const step = moving ? 0 : (hz * m) / SR, fall = d === 1 ? 1 : Math.exp(-d / SR); let a = g; for (let i = 0; i < n; i++) { b[i] += sine(moving ? moving[i] * m : step * (i + 1)) * a; a *= fall; } }
+  return shape(b, env);
+};
 // A struck object: many decaying modes plus a short noise contact.
-const struck = (sec, r, modes, contact = 0.4, cHz = 3000) => { const b = buf(sec); for (const [hz, g, decay] of modes) { const f = hz * (1 + (r() - 0.5) * 0.03), ph = r() * TAU, gg = g * (0.8 + 0.4 * r()); for (let i = 0; i < b.length; i++) b[i] += Math.sin(ph + (TAU * f * i) / SR) * gg * Math.exp(-i / SR / decay); } add(b, filter(shape(noise(0.03, r), hit(0.0005, 0.006)), 'band', cHz, 0.8), 0, contact * 2); for (let i = 0; i < 48; i++) b[i] *= i / 48; return b; };
+const struck = (sec, r, modes, contact = 0.4, cHz = 3000) => { const b = buf(sec); for (const [hz, g, decay] of modes) { const f = hz * (1 + (r() - 0.5) * 0.03), ph = r(); let a = g * (0.8 + 0.4 * r()); if (f > SR / 2) continue; const fall = Math.exp(-1 / SR / decay); for (let i = 0; i < b.length && a > 1e-5; i++) { b[i] += sine(ph + (f * i) / SR) * a; a *= fall; } } add(b, filter(shape(noise(0.03, r), hit(0.0005, 0.006)), 'band', cHz, 0.8), 0, contact * 2); for (let i = 0; i < 48; i++) b[i] *= i / 48; return b; };
 const room = (b, r, sec, mix) => { const taps = 260, out = [buf(b.length / SR + sec), buf(b.length / SR + sec)]; for (const o of out) { add(o, b); for (let k = 0; k < taps; k++) { const t = 0.008 + sec * r() ** 1.4; add(o, b, t, ((mix * (r() < 0.5 ? -1 : 1)) / Math.sqrt(taps)) * 3 * Math.exp((-4 * t) / sec)); } filter(o, 'high', 60); } return out; };
 const both = (b) => [b, b.slice()];
 const move = (b, from, to) => { const L = b.slice(), R = b.slice(); for (let i = 0; i < b.length; i++) { const p = (from + ((to - from) * i) / b.length + 1) * Math.PI / 4; L[i] *= Math.cos(p) * 1.41; R[i] *= Math.sin(p) * 1.41; } return [L, R]; };
@@ -59,9 +67,10 @@ export const SOUNDS = {
 };
 function gainTo(b, g) { for (let i = 0; i < b.length; i++) b[i] *= g; }
 
+const trim = (s) => { let top = 0, end = 0; for (const c of s) for (let i = 0; i < c.length; i++) top = Math.max(top, Math.abs(c[i])); for (const c of s) for (let i = c.length - 1; i > end; i--) if (Math.abs(c[i]) > top * 0.002) { end = i; break; } return s.map((c) => c.slice(0, Math.min(c.length, end + Math.round(0.03 * SR)))); };
 export function make(name, { seed = 0, pitch = 0, length, events = 1, gap } = {}) {
   const s = SOUNDS[name], r = random(seed * 977 + name.length * 31), p = semi(pitch), dur = length || s.dur || 1; let out;
   if (events > 1) { const g = gap || s.gap || 0.3, takes = Array.from({ length: events }, () => s.make(r, p * (1 + (r() - 0.5) * 0.02), s.dur || 1)), total = g * (events - 1) + takes[0][0].length / SR + 0.05; out = [buf(total), buf(total)]; takes.forEach((t, i) => { const at = Math.max(0, g * i + (r() - 0.5) * g * 0.12), v = 0.8 + 0.3 * r(); t.forEach((c, ch) => add(out[ch], c, at, v)); }); } else out = s.make(r, p, dur);
-  if (!s.bed) fade(out); return out;
+  return s.bed ? out : fade(trim(out)); // no dead air at the end
 }
-export const LEVEL = (name) => SOUNDS[name].level, toAmp = amp;
+export { TAU, buf, filter, noise, shape, hit, add, tone, struck, room, both, move, fade, loop, semi };

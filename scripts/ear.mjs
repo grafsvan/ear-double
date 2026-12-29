@@ -2,17 +2,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { FFMPEG, FFPROBE, SR, amp, db, fail, gain, lufs, measure, peakOf, readSound, run, shortLevel, writeSound } from './audio.mjs';
-import { SOUNDS, make } from './synth.mjs';
+import { SOUNDS, make } from './catalog.mjs';
 
 const HELP = `ear-double: make sounds, listen to sounds, and put sounds on a picture.
 
-  list [WORDS]                       the sounds, or the ones that fit some words (ka, ru, en)
+  list                               the groups; list GROUP shows one; list all shows every sound
+  list "WORDS"                       the sounds that fit some words (ka, ru, en)
   make "WORDS" --out x.wav           [--seed 1] [--pitch -3] [--length 2] [--events 4] [--gap 0.4] [--takes 3]
   hear FILE...                       length, where it starts and hits, loudness, problems [--json]
   picture FILE --out x.png           a spectrogram to look at
   score cues.json --out mix.wav      put sounds, music and voice on a timeline
         [--video film.mp4]           also writes the video with the new sound (--out film-sound.mp4)
-        [--music m.mp3] [--voice v.wav] [--bed sea] [--mine DIR] [--lufs -14] [--max 1.2]`;
+        [--music m.mp3] [--voice v.wav] [--bed sea-pebbles] [--mine DIR] [--lufs -14] [--max 1.2]`;
 
 const args = { _: [] }; { const v = process.argv.slice(2); for (let i = 0; i < v.length; i++) if (v[i].startsWith('--')) { const n = v[i + 1]; if (n === undefined || n.startsWith('--')) args[v[i].slice(2)] = true; else { args[v[i].slice(2)] = n; i++; } } else args._.push(v[i]); }
 const num = (k, d) => { if (args[k] === undefined) return d; const n = Number(args[k]); if (!Number.isFinite(n)) fail(`--${k} needs a number`); return n; };
@@ -23,6 +24,7 @@ function find(text) { // the best sounds for some words, whole word first, then 
   const fits = (w, s, name) => { const own = [name, ...s.words.toLowerCase().split(' ')]; if (own.includes(w)) return 3; return w.length > 3 && own.some((o) => o.length > 3 && (o.startsWith(w.slice(0, Math.max(4, w.length - 3))) || w.startsWith(o.slice(0, Math.max(4, o.length - 2))))) ? 2.5 : 0; };
   const all = Object.entries(SOUNDS), score = Object.fromEntries(all.map(([n]) => [n, 0]));
   for (const w of words) { const got = all.map(([n, s]) => [n, fits(w, s, n)]).filter((x) => x[1]); for (const [n, v] of got) score[n] += v / got.length; } // a word many sounds share says less
+  for (const [n, s] of all) if (score[n] && s.group === 'basic') score[n] += 0.05; // the plain choice first when equal
   return Object.entries(score).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
 }
 // Every single sound leaves here with the level its kind has in a mix.
@@ -31,7 +33,9 @@ const line = (m) => `${path.basename(m.file)}: ${m.seconds} s, starts ${m.starts
 
 const cmd = args._[0], rest = args._.slice(1);
 if (cmd === 'list') {
-  const pick = rest.length ? find(rest.join(' ')).map((x) => x[0]) : Object.keys(SOUNDS); if (!pick.length) console.log('nothing fits these words'); pick.forEach((n) => console.log(`${n.padEnd(9)} ${SOUNDS[n].about}`));
+  const groups = {}, text = rest.join(' '); for (const [n, s] of Object.entries(SOUNDS)) (groups[s.group] ||= []).push(n);
+  if (!text) { Object.entries(groups).forEach(([g, n]) => console.log(`${g.padEnd(10)} ${String(n.length).padStart(3)}  ${n.slice(0, 7).join(', ')} ...`)); console.log(`${Object.keys(SOUNDS).length} sounds. list GROUP, or list "words"`); }
+  else { const pick = text === 'all' ? Object.keys(SOUNDS) : groups[text] || find(text).slice(0, 12).map((x) => x[0]); if (!pick.length) console.log('nothing fits these words'); pick.forEach((n) => console.log(`${n.padEnd(18)} ${SOUNDS[n].about}${SOUNDS[n].bed ? ' [repeats]' : ''}`)); }
 } else if (cmd === 'make') {
   const text = rest.join(' '); if (!text || typeof args.out !== 'string') fail('usage: make "WORDS" --out x.wav'); const found = find(text);
   if (!found.length) fail(`there is no sound for "${text}". See "list". Record it, or use your own file with score --mine DIR.`);
@@ -80,7 +84,7 @@ function score() {
   // 3. music and background, repeated to the end and faded out.
   const under = (s, isLoop) => { const len = s[0].length; mix.forEach((m, ch) => { for (let i = 0; i < n; i++) { if (!isLoop && i >= len) break; const out = Math.min(1, i / (0.3 * SR), (n - i) / (1.2 * SR)); m[i] += s[ch][i % len] * duck[i] * out; } }); };
   if (music) { let s = level(readSound(music, total + 1), voice || hasOld ? -22 : -18); under(s, true); report.push('music: ' + path.basename(music)); }
-  if (bed) { const f = find(bed); if (!f.length || !SOUNDS[f[0][0]].bed) fail(`"${bed}" is not a background. Use sea, rain, room or pad.`); under(level(make(f[0][0], {}), music ? -36 : voice || hasOld ? -30 : -24), true); report.push('background: ' + f[0][0]); }
+  if (bed) { const f = find(bed); if (!f.length || !SOUNDS[f[0][0]].bed) fail(`"${bed}" is not a background. See: list place, list bed.`); under(level(make(f[0][0], {}), music ? -36 : voice || hasOld ? -30 : -24), true); report.push('background: ' + f[0][0]); }
   if (!report.length && !voice && !hasOld) fail('nothing to mix: no cues, music, voice or background');
 
   // 4. final loudness, with a limiter for the peaks.

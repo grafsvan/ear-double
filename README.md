@@ -1,8 +1,10 @@
 # ear-double
 
-ხმოვანი ეფექტები ჩანაწერის გარეშე, ხმის გაზომვა და ვიდეოზე ზუსტად კადრში დადება. ძებნა ქართულადაც მუშაობს.
+501 ხმა ჩანაწერის გარეშე (ეფექტები, მასალები, სახელოსნო, ინტერფეისი, ბუნება, თამაში, ინსტრუმენტები, ფონური მუსიკა), ხმის გაზომვა და ვიდეოზე ზუსტად კადრში დადება. ძებნა ქართულადაც მუშაობს.
 
-Sound effects without recordings, sound measuring, and a mixer that puts each hit exactly on its frame. Search in Georgian, Russian and English.
+501 sounds without recordings (effects, materials, workshop, interface, nature, games, instruments, music beds), sound measuring, and a mixer that puts each hit exactly on its frame. Search in Georgian, Russian and English.
+
+ხმების სრული სია / The full list: [references/sounds.md](references/sounds.md)
 
 ## დაყენება / Install
 
@@ -29,7 +31,7 @@ node scripts/ear.mjs score examples/cues.json --out mix.wav
 
 ## საზღვრები / Limits
 
-- 28 გამოთვლილი ხმა. ნამდვილ ჩანაწერს ბოლომდე ვერ ცვლის. / 28 computed sounds. They do not fully replace real recordings.
+- 501 გამოთვლილი ხმა. ნამდვილ ჩანაწერს ბოლომდე ვერ ცვლის. / 501 computed sounds. They do not fully replace real recordings.
 - პროგრამა ზომავს, მაგრამ ვერ „ისმენს“: გამოქვეყნებამდე ადამიანმა მოუსმინოს. / It measures but does not hear: a person should listen before publishing.
 - შემოწმებულია მხოლოდ Windows-ზე. / Tested on Windows only; macOS and Linux are untested.
 
